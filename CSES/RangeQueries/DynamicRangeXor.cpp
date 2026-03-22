@@ -1,0 +1,88 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define ll long long
+#define pb push_back
+#define ff first
+#define ss second
+#define _ << " " <<
+#define yes cout << "YES\n"
+#define no cout << "NO\n"
+#define all(x) (x).begin(), (x).end()
+#define boost ios::sync_with_stdio(false); cin.tie(nullptr)
+
+const int MID = 1e5 + 7;
+
+struct SegTree {
+    int n; 
+    vector<ll> txor;
+
+    void init(int n_) {
+        n = n_;
+        txor.assign(2*n, 0);
+    }
+
+    void build(const vector<ll>& a) {
+        // leaves
+        for (int i = 0; i < n; i ++) {
+            txor[n+i] = a[i];
+        }
+
+        // parents
+        for (int i = n-1; i >= 1; i --) {
+            int L = i << 1, R = i << 1 | 1;
+            txor[i] = txor[L] ^ txor[R];
+        }
+    }
+
+    void update(int pos, ll val) {
+        int p = pos + n;
+        txor[p] = val;
+        for (p >>= 1; p >= 1; p >>= 1) {
+            int L = p<<1, R = p<<1 | 1;
+            txor[p] = txor[L] ^ txor[R];
+        } 
+    }
+
+    void query(int l, int r, ll &sum) {
+        sum = 0;
+
+        l += n; r += n;
+        while (l <= r) {
+            if (l & 1) {
+                sum ^= txor[l];
+                l++;
+            }
+            if (!(r & 1)) {
+                sum ^= txor[r];
+                r--;
+            }
+            l >>= 1; r >>= 1;
+        }
+    }
+};
+
+signed main() {
+    boost;
+
+    int n, q; cin >> n >> q;
+    vector<ll> a(n);
+
+    for (int i = 0; i < n; i ++) cin >> a[i];
+
+    SegTree st;
+    st.init(n);
+    st.build(a);
+
+    while (q--) {
+        int a, b; 
+        cin >> a >> b;
+
+        a--; b--;
+        ll x;
+        st.query(a, b, x);
+        cout << x << '\n';
+    }
+
+    return 0;
+}
