@@ -39,7 +39,7 @@ signed main() {
 
     string temp = s + '#' + rev;
     vector<int> z = z_algo(temp);
-    cout << temp << '\n';
+    // cout << temp << '\n';
 
     cout << z[n+1] << '\n';
     return 0;
