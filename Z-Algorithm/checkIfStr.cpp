@@ -30,10 +30,14 @@ vector<int> z_algo(const string& s) {
 bool isPrefixString(string s, vector<string>& words) {
     string temp = "";
 
-    for (string& w : words) {
+    for (auto& w : words) {
         temp += w;
-        vector<int> z = z_algo(temp + '#' )
+        if (sz(temp) > sz(s)) break;
+        
+        vector<int> z = z_algo(temp + '#' + s);
+        if (z[sz(temp)] == sz(temp)) return true;
     }
+    return false;
 }
 
 signed main() {
@@ -42,7 +46,7 @@ signed main() {
     cin.tie(nullptr);
 
     string s = "iloveleetcode";
-    vector<string> words = {"i","love","leetcode","apples"};
+    vector<string> words = {"apples","i","love","leetcode"};
     cout << isPrefixString(s, words) << en;
     return 0;
 }

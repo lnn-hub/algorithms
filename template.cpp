@@ -19,7 +19,7 @@ signed main() {
     cin.tie(nullptr);
     cin.tie(nullptr);
 
-    cout << "Hello World!" << en;
+    
 
     return 0;
 }
