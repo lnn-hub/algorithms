@@ -9,15 +9,11 @@ using namespace std;
 #define en '\n'
 
 typedef long long ll;
-typedef vector<int> vi;
-typedef vector<ll> vll;
-typedef pair<int,int> pii;
-typedef pair<ll,ll> pll;
 
 signed main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
-    cin.tie(nullptr);
+    cout.tie(nullptr);
 
     
 
