@@ -20,7 +20,7 @@ struct Tree {
         for (int i = n - 1; i > 0; i--)
             t[i] = (t[i << 1] + t[i << 1 | 1]) % MOD;
     }
-
+ 
     // Leaf-г куб болгоод дээш нийлбэр шинэчил
     void update_leaf(int pos) {
         // pos: leaf index (n + original_index)
