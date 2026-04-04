@@ -43,12 +43,12 @@ struct Tree {
         }
     }
     void build_up(int p) {
-        int s = 1;
+        int k = 2;
         while (p > 1) {
             p >>= 1;
-            int k = 1 << s;
+            // int k = 1 << s;
             t[p] = (t[p<<1] + t[p<<1|1]) + lazy[p] * k;
-            s++;
+            k <<= 1;
         }
     }
     void update(int l, int r, int val) {
