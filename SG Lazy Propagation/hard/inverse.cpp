@@ -41,6 +41,7 @@ struct Tree {
             if (check[i]) {
                 apply(i << 1, lazy[i], 1 << (s - 1));
                 apply(i << 1 | 1, lazy[i], 1 << (s - 1));
+                lazy[i] = 0;
                 check[i] = false;
             }
         }

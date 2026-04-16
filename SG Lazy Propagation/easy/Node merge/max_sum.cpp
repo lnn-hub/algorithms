@@ -9,6 +9,7 @@ using namespace std;
 #define en '\n'
 
 typedef long long ll;
+const ll INF = 1e18 + 5;
 
 struct Node {
     ll sum;
@@ -53,11 +54,11 @@ struct Tree {
     }  
     Node query(int l, int r) {
         l += n; r += n;
-        Node left = {0,0,0,0}, right = {0,0,0,0};
+        Node left = {0,-INF,-INF,-INF}, right = {0,-INF,-INF,-INF};
 
         while (l <= r) {
             if (l & 1)  left = merge(left, t[l++]);
-            if (!(r & 1)) right = merge(right, t[r--]);
+            if (!(r & 1)) right = merge(t[r--], right);
             l >>= 1; r >>= 1;
         }
         return merge(left, right);

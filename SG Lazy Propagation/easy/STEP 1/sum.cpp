@@ -9,38 +9,47 @@ using namespace std;
 #define en '\n'
 
 typedef long long ll;
+const int INF = 1e9 + 5;
+
+struct Node {
+    int mn;
+    int count;
+};
 
 struct Tree {
-    int n, h;
-    vector<ll> t;
+    int n; 
+    vector<Node> t;
 
-    void init(int n_) {
-        n = 1; 
-        while (n < n_) n <<= 1;
-        t.assign(2*n, 0);
+    Node merge(Node a, Node b) {
+        if (a.mn < b.mn) return a;
+        if (b.mn < a.mn) return b;
+        return {a.mn, a.count + b.count};
+    }
+    void init (int n_) {
+        n = n_;
+        t.assign(2*n, {INF, 0});
     }
     void build(const vector<ll>& a) {
-        for (int i = 0; i < sz(a); i ++) t[n+i] = a[i];
-        for (int i = n-1; i > 0; i --) t[i] = t[i<<1] + t[i<<1|1];
+        for (int i = 0; i < n; i ++) t[i+n] = {(int)a[i], 1};
+        for (int i = n-1; i > 0; i --) t[i] = merge(t[i<<1], t[i<<1|1]);
     }
-    void update(int pos, ll u) {
+    void update(int pos, int u) {
         int p = pos + n;
-        t[p] = u;
-
-        for (p >>= 1; p > 0; p >>= 1) {
-            t[p] = t[p<<1] + t[p<<1|1];
+        t[p] = {(int)u, 1};
+        for (p >>= 1; p; p >>= 1) {
+            t[p] = merge(t[p<<1], t[p<<1|1]);
         }
-    }
-    ll query(int l, int r) {
+    }  
+    Node query(int l, int r) {
         l += n; r += n;
-        ll sum = 0;
+        Node left = {INF, 0}, right = {INF, 0};
 
         while (l <= r) {
-            if (l & 1) sum += t[l++];
-            if (!(r & 1)) sum += t[r--];
+            if (l & 1)  left = merge(left, t[l++]);
+            if (!(r & 1)) right = merge(right, t[r--]);
             l >>= 1; r >>= 1;
         }
-        return sum;
+        return merge(left, right);
     }
 };
 
@@ -49,15 +58,14 @@ signed main() {
     cin.tie(nullptr);
     cout.tie(nullptr);
 
-    int n; cin >> n;
+    int n, m; cin >> n >> m;
     vector<ll> arr(n);
-    for (ll& i : arr) cin >> i;
+    for (auto &i : arr) cin >> i;
 
     Tree st;
     st.init(n);
     st.build(arr);
 
-    int m; cin >> m;
     while (m--) {
         int type, l, r;
         cin >> type >> l >> r;
@@ -65,7 +73,7 @@ signed main() {
         if (type == 1) {
             st.update(l, r);
         } else if (type == 2) {
-            cout << st.query(l, r) << '\n';
+            cout << st.query(l, r-1).mn << " " << st.query(l, r-1).count << '\n';
         }
     }
     return 0;
