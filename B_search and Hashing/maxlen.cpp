@@ -1,6 +1,4 @@
-#include <iostream>
-#include <vector>
-#include <algorithm>
+#include <bits/stdc++.h>
 
 using namespace std;
 
@@ -17,11 +15,11 @@ typedef unsigned long long ull;
 class Solution {
 public:
     const static int m1 = 1e9 + 7, m2 = 1e9 + 9;
-    const static int P1 = 131, P2 = 137;
+    const static int P1 = 31, P2 = 37;
 
     struct Hash {
         int n;
-        vector<ull> h1,h2,p1,p2;
+        vector<ll> h1,h2,p1,p2;
 
         void build(const vector<int> &s) {
             n = sz(s);
@@ -38,9 +36,9 @@ public:
                 h2[i+1] = (h2[i] * P2 + (s[i]+1)) % m2;
             }
         }
-        ull get_hash(int i, int j) {
-            ull a = (h1[j+1] - (h1[i] * p1[j-i+1]) % m1 + m1) % m1;
-            ull b = (h2[j+1] - (h2[i] * p2[j-i+1]) % m2 + m2) % m2;
+        ll get_hash(int i, int j) {
+            ll a = (h1[j+1] - (h1[i] * p1[j-i+1]) % m1 + m1) % m1;
+            ll b = (h2[j+1] - (h2[i] * p2[j-i+1]) % m2 + m2) % m2;
             return (a << 32) | b; 
         }
     };
