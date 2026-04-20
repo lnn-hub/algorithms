@@ -1,21 +1,21 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#define all(x) (x).begin(), (x).end()
-#define sz(x) ((int)(x).size())
-#define pb push_back
-#define fi first
-#define se second
-#define en '\n'
+int main() {
+    int n, W;
+    cin >> n >> W;
 
-typedef long long ll;
+    vector<int> w(n), v(n);
+    for (int i = 0; i < n; i++) cin >> w[i];
+    for (int i = 0; i < n; i++) cin >> v[i];
 
-signed main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
+    vector<int> dp(W + 1, 0);
 
-    cout << "has;df";    
+    for (int i = 0; i < n; i++) {
+        for (int j = W; j >= w[i]; j--) {
+            dp[j] = max(dp[j], dp[j - w[i]] + v[i]);
+        }
+    }
 
-    return 0;
+    cout << dp[W] << endl;
 }
