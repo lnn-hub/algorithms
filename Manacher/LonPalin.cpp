@@ -60,5 +60,7 @@ signed main() {
 
     string s; cin >> s;
     cout << manacher(s) << en;
+
+    // kit
     return 0;
 }
