@@ -9,13 +9,14 @@ using namespace std;
 #define en '\n'
 
 typedef long long ll;
+typedef unsigned long long ull;
 
 signed main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
     cout.tie(nullptr);
 
-    cout << "has;df";    
+    
 
     return 0;
 }
