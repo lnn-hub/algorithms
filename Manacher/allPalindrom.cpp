@@ -41,25 +41,19 @@ int main() {
     int n = s.size();
 
     vector<int> p = manacher(s);
-    vector<int> res(n, 1);
+    vector<int> res(n, 0);
 
-    int m = p.size();
-    for (int i = 0; i < m; i++) {
-        int len = p[i]; 
-        if (len == 0) continue;
+    for (int i = 0; i < p.size(); i ++) {
+        if (p[i] == 0) continue;
 
-        int r = (i + len - 2) / 2; 
-        res[r] = max(res[r], len);
+        int last_idx = (i + p[i] - 2) / 2;
+        res[last_idx] = max(res[last_idx], p[i]);
     }
-
-    for (int i = n - 2; i >= 0; i--) {
-        res[i] = max(res[i], res[i+1] - 2);
+    for (int i = n-1; i > 0; i --) {
+        res[i-1] = max(res[i-1], res[i] - 2);
     }
-
-    for (int i = 0; i < n; i++) {
-        cout << res[i] << (i == n - 1 ? "" : " ");
+    for (int i = 0; i < n; i ++) {
+        cout << res[i] << " ";
     }
-    cout << endl;
-
     return 0;
 }

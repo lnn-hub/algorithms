@@ -14,35 +14,27 @@ using namespace std;
 const int N = 1e9 + 7;
 const ll INF = (ll)4e18;
 
+bool win(string s, string sum) {
+    int i = 0, j = 0;
+    while (s.size() > i && sum.size() > j) {
+        if (s[i] == sum[j]) j++;
+        i++;
+    }
+    return sum.size() == j;
+}
 void solve() {
     string s; cin >> s;
-    ll n = s.size();
-    ll maxLen = 0;
+    int max_len = 0;
+    long long sum = 0;
 
-    for (ll mask = 1; mask < (1 << n); mask++) {
-        string temp = "";
+    for (int i = 1; i <= 2e8; i ++) {
+        string sum = to_string(25 * i);
 
-        for (ll i = 0; i < n; i++) {
-            if (mask & (1 << i)) {
-                temp += s[i];
-            }
-        }
-
-        if (temp.empty() || temp[0] == '0') continue;
-
-        int save = 0;
-        if (temp.size() > 18) {
-            save = temp.size() - 18;
-            temp = temp.substr(save);
-        }
-
-        ll x = stoll(temp);
-        if (x % 25 == 0) {
-            maxLen = max(maxLen, (ll)temp.size() + save);
+        if (win(s, sum)) {
+            max_len = max(max_len, (int)sum.size());
         }
     }
-
-    cout << n - maxLen << '\n';
+    cout << s.size() - max_len << '\n';
 }
 
 signed main() {

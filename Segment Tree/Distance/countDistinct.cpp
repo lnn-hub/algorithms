@@ -60,7 +60,7 @@ signed main() {
         a[i] = lower_bound(coord.begin(), coord.end(), a[i]) - coord.begin();
     }
 
-    vector<Query> qss;
+    vector<Query> qss(q);
     for (int i = 0; i < q; i ++) {
         cin >> qss[i].l >> qss[i].r;
         qss[i].r--; qss[i].l--;
@@ -91,6 +91,6 @@ signed main() {
         }
         ans[qss[i].id] = st.query(qss[i].l, qss[i].r);
     }
-    
+    for (int i = 0; i < q; i ++) cout << ans[i] << en;
     return 0;
 }

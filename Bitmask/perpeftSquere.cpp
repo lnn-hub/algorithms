@@ -9,42 +9,32 @@ using namespace std;
 #define yes cout << "YES\n"
 #define no cout << "NO\n"
 #define all(x) (x).begin(), (x).end()
-#define boost ios::sync_with_stdio(false); cin.tie(nullptr)
 
-const int N = 1e9 + 7;
-const ll INF = (ll)4e18;
-
-bool isSquare(ll x) {
-    long long a = sqrtl(x);
-    return a * a == x;
+bool win(string n, string sq) {
+    int i = 0, j = 0;
+    while (i < n.size() && j < sq.size()) {
+        if (n[i] == sq[j]) j++;
+        i++;
+    }
+    return sq.size() == j;
 }
 
 signed main() {
-    boost;
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
 
-    string str; cin >> str;
-    int n = str.size();
-    int maxLen = -1;
+    string s; cin >> s;
+    int max_len = -1;
 
-    for (int mask = 1; mask < (1 << n); mask++) {
-        string temp = "";
+    for (long long i = 1; i * i <= 2e9; i ++) {
+        string sq = to_string(i * i);
 
-        for (int i = 0; i < n; i ++) {
-            if (mask & (1 << i)) {
-                temp += str[i];
-            }
-        }
-
-        if (temp[0] == '0') continue;
-
-        ll x = stoll(temp);
-        if (isSquare(x)) {
-            maxLen = max(maxLen, (int)temp.size());
+        if (win(s, sq)) {
+            max_len = max(max_len, (int)sq.size());
         }
     }
-
-    if (maxLen == -1) cout << -1 << '\n';
-    else cout << n - maxLen << '\n';
-
+    if (max_len == -1) cout << -1;
+    else cout << s.size() - max_len;
     return 0;
 }
