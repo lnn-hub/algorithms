@@ -16,7 +16,7 @@ signed main() {
     cin.tie(nullptr);
     cout.tie(nullptr);
 
-    
+    cout << __gcd(10, 5);
 
     return 0;
 }
