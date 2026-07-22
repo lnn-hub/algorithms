@@ -8,4 +8,8 @@ public class Uherchin implements Malchin {
     public void malaaHariul() {
         System.out.println("Uheree hariulna");
     }
+    public void malaaHariul() {
+        System.out.println("Uheree hariulna");
+    }
+
 }
