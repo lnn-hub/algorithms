@@ -1,5 +1,5 @@
+package Div3;
 import java.util.Scanner;
-import java.util.Arrays;
 
 public class a {
     public static void solve(Scanner sc) {

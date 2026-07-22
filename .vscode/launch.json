@@ -2,6 +2,34 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "type": "java",
+      "name": "Base",
+      "request": "launch",
+      "mainClass": "main.Base",
+      "projectName": "Algorithms_f295fcdb"
+    },
+    {
+      "type": "java",
+      "name": "Main",
+      "request": "launch",
+      "mainClass": "OOP.Main",
+      "projectName": "Algorithms_f295fcdb"
+    },
+    {
+      "type": "java",
+      "name": "Clothing",
+      "request": "launch",
+      "mainClass": "OOP.Clothing",
+      "projectName": "Algorithms_f295fcdb"
+    },
+    {
+      "type": "java",
+      "name": "Electronics",
+      "request": "launch",
+      "mainClass": "OOP.Electronics",
+      "projectName": "Algorithms_f295fcdb"
+    },
+    {
       "name": "Run C++",
       "type": "cppdbg",
       "request": "launch",
