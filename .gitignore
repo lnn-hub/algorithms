@@ -1,0 +1,11 @@
+# Compiled programs have no file extension
+*
+!*/
+!*.*
+
+*.class
+*.o
+*.out
+*.exe
+*.dSYM/
+.DS_Store
